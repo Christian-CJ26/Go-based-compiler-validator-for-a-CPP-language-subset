@@ -8,7 +8,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Println("Penggunaan: go run . path/to/input.cpp")
+		fmt.Println("Gunakan argumen/format penulisan: go run . path/to/input.cpp")
 		return
 	}
 
