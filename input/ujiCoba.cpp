@@ -1,1 +1,1 @@
-Selamat apaan tuh kok ( ())
+(Selamat pagi senyum + = ;)
