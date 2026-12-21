@@ -1,33 +1,44 @@
 package main
 
-import (
-	"fmt"
-	"os"
-	"strings"
-)
+import "strings"
 
-func main(){
-	isiFile, error := os.ReadFile("ujiCoba.cpp")
-	if error != nil{
-		fmt.Print("File tidak ditemukan!")
-		return
+func isWhiteSpace(ch rune)bool{
+	return ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r'
+}
+
+func isDelimiterOrOp (ch rune)bool {
+	switch ch {
+	case '=', '+', '-', '*', '/', '(', ')', ';':
+		return true
+	default:
+		return false
 	}
-	
-	fmt.Println(string(isiFile))
-	kata := strings.FieldsFunc(string(isiFile),func(rune) bool){
-		return r == "(" || r == ")"
+}
+
+func Splitter(input string) []string {
+	var tokens []string
+	var current strings.Builder
+
+	for _, ch := range input {
+		if isWhiteSpace(ch) {
+			if current.Len() > 0 {
+				tokens = append(tokens, current.String())
+				current.Reset()
+			}
+		} else if isDelimiterOrOp(ch) {
+			if current.Len() > 0 {
+				tokens = append(tokens, current.String())
+				current.Reset()
+			}
+			tokens = append(tokens, string(ch))
+		} else {
+			current.WriteRune(ch)
+		}
 	}
 
-	fmt.Printf("%q\n", kata)
-	
-	// j := len(kata)
-	// fmt.Print("[")
-	// for i := 0; i < j; i++{
-	// 	if i != j-1{
-	// 		fmt.Printf("\"%s\", ", kata[i])
-	// 	}else{
-	// 		fmt.Printf("\"%s\"]", kata[i])
-	// 	}
+	if current.Len() > 0 {
+		tokens = append(tokens, current.String())
+	}
 
-	// }
+	return tokens
 }
